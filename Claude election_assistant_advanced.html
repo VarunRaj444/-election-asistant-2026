@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamil Nadu Election Assistant 2026 - Advanced</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            color: #333;
+        }
+        
+        .container { 
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 2rem;
+        }
+        
+        .header { 
+            text-align: center; 
+            margin-bottom: 2.5rem; 
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 1.5rem;
+        }
+        
+        .header h1 { 
+            font-size: 32px; 
+            font-weight: 700; 
+            margin-bottom: 0.5rem;
+            color: #667eea;
+        }
+        
+        .header p { 
+            font-size: 16px; 
+            color: #666;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #333;
+            margin: 2.5rem 0 1.5rem 0;
+            padding: 1rem;
+            background: #f9f9f9;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        /* PARTIES SECTION */
+        .parties-section {
+            margin-bottom: 2rem;
+        }
+
+        .parties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .party-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .party-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .party-header {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .party-logo-container {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f5f5;
+            border-radius: 8px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .party-logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 4px;
+        }
+
+        .party-info {
+            flex: 1;
+            min-width: 140px;
+        }
+
+        .party-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 0.25rem;
+        }
+
+        .party-symbol {
+            font-size: 12px;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+
+        .party-alliance {
+            font-size: 11px;
+            color: #667eea;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .cm-candidate {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .cm-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #667eea;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        .cm-image {
+            width: 120px;
+            height: 120px;
+            margin: 0.75rem auto;
+            background: #f0f0f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            border: 4px solid #667eea;
+            overflow: hidden;
+        }
+
+        .cm-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .cm-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin: 1rem 0 0.5rem 0;
+        }
+
+        .cm-position {
+            font-size: 13px;
+            color: #667eea;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+        }
+
+        .cm-vision {
+            font-size: 12px;
+            color: #888;
+            line-height: 1.5;
+            margin-top: 0.75rem;
+        }
+
+        /* BOOTHS & STATS SECTION */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .stat-label {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-detail {
+            font-size: 12px;
+            opacity: 0.85;
+        }
+
+        /* GOVERNMENT FORMATION */
+        .govt-formation {
+            background: #f9f9f9;
+            border-left: 4px solid #667eea;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .govt-formation h3 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .govt-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .govt-step {
+            background: white;
+            padding: 1.25rem;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .step-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-description {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* VOTING TURNOUT */
+        .turnout-container {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .turnout-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .turnout-bar {
+            background: #f9f9f9;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .district-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.75rem;
+        }
+
+        .turnout-percentage {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .turnout-visual {
+            width: 100%;
+            height: 24px;
+            background: #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .turnout-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 8px;
+            font-size: 11px;
+            color: white;
+            font-weight: 600;
+        }
+
+        /* ELECTION TIMELINE */
+        .timeline { position: relative; padding: 0; margin-top: 1.5rem; }
+        
+        .timeline-item { 
+            display: flex; 
+            gap: 1.5rem; 
+            margin-bottom: 1.5rem; 
+            cursor: pointer; 
+            padding: 1.25rem; 
+            border-radius: 8px; 
+            border: 2px solid #e0e0e0;
+            background: white;
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-item:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
+            transform: translateX(4px);
+        }
+        
+        .timeline-item.active {
+            border-color: #667eea;
+            background: #f5f5ff;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+        }
+        
+        .timeline-dot { 
+            flex-shrink: 0; 
+            width: 50px; 
+            height: 50px; 
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-weight: 600;
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+        
+        .timeline-content { 
+            flex: 1;
+            padding-top: 0.25rem;
+        }
+        
+        .timeline-title { 
+            font-weight: 600; 
+            font-size: 18px; 
+            margin-bottom: 0.25rem;
+            color: #333;
+        }
+        
+        .timeline-subtitle { 
+            font-size: 14px; 
+            color: #667eea;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+        }
+        
+        .timeline-description { 
+            display: none; 
+            font-size: 15px; 
+            color: #555;
+            line-height: 1.8;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .timeline-item.active .timeline-description { 
+            display: block; 
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .steps { margin-top: 1rem; }
+        
+        .step { 
+            padding: 0.75rem;
+            background: #f9f9f9;
+            border-left: 3px solid #667eea;
+            border-radius: 4px;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #444;
+            margin-bottom: 0.75rem;
+        }
+        
+        .step::before { 
+            content: "→ "; 
+            color: #667eea;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+            border-left: 4px solid #667eea;
+            padding: 1.25rem;
+            margin: 2rem 0;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.8;
+            color: #444;
+        }
+        
+        .info-box strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .controls { 
+            display: flex; 
+            gap: 1rem; 
+            margin-top: 2rem; 
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        button { 
+            padding: 0.85rem 1.75rem; 
+            border: 2px solid #667eea;
+            border-radius: 6px;
+            background: white;
+            color: #667eea;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+        }
+        
+        button:active { 
+            transform: translateY(0);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e0e0e0;
+            font-size: 13px;
+            color: #999;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab-btn {
+            padding: 0.75rem 1.25rem;
+            border: none;
+            background: transparent;
+            color: #666;
+            cursor: pointer;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .tab-btn.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>🇮🇳 Tamil Nadu Election Guide 2026</h1>
+        <p>Complete interactive guide - Parties, Process, Voting, and Government Formation</p>
+    </div>
+
+    <!-- PARTIES SECTION -->
+    <div class="section-title">🏛️ Major Political Parties & CM Candidates</div>
+    
+    <div class="parties-section">
+        <div class="parties-grid">
+            <!-- DMK -->
+            <div class="party-card">
+                <div class="party-header">
+                    <div class="party-logo-container">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/DMK_Logo.svg/330px-DMK_Logo.svg.png" alt="DMK Logo" onerror="this.parentElement.textContent='🧩'">
+                    </div>
+                    <div class="party-info">
+                        <div class="party-name">DMK</div>
+                        <div class="party-symbol">Dravida Munnetra Kazhagam</div>
+                        <div class="party-alliance">SPA Alliance</div>
+                    </div>
+                </div>
+
+                <div class="cm-candidate">
+                    <div class="cm-label">CM Candidate</div>
+                    <div class="cm-image">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/MK_Stalin_2023.jpg/330px-MK_Stalin_2023.jpg" alt="MK Stalin" onerror="this.style.display='none'">
+                    </div>
+                    <div class="cm-name">M.K. Stalin</div>
+                    <div class="cm-position">Incumbent Chief Minister</div>
+                    <div class="cm-vision">Contesting from Kolathur | Seeking 2nd consecutive term | Focus: Social welfare, Tamil language protection</div>
+                </div>
+            </div>
+
+            <!-- AIADMK -->
+            <div class="party-card">
+                <div class="party-header">
+                    <div class="party-logo-container">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Two_Leaves_Symbol.png/330px-Two_Leaves_Symbol.png" alt="AIADMK Logo" onerror="this.parentElement.textContent='🍂'">
+                    </div>
+                    <div class="party-info">
+                        <div class="party-name">AIADMK</div>
+                        <div class="party-symbol">All India Anna DMK</div>
+                        <div class="party-alliance">NDA Alliance</div>
+                    </div>
+                </div>
+
+                <div class="cm-candidate">
+                    <div class="cm-label">CM Candidate</div>
+                    <div class="cm-image">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Edappadi_K._Palaniswami_-_AIADMK.jpg/330px-Edappadi_K._Palaniswami_-_AIADMK.jpg" alt="EK Palaniswami" onerror="this.style.display='none'">
+                    </div>
+                    <div class="cm-name">Edappadi K. Palaniswami</div>
+                    <div class="cm-position">Former Chief Minister</div>
+                    <div class="cm-vision">Contesting from Edappadi | 172 seats contested | Focus: Development, traditional support base</div>
+                </div>
+            </div>
+
+            <!-- TVK -->
+            <div class="party-card">
+                <div class="party-header">
+                    <div class="party-logo-container">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/36/TVK_logo.png/220px-TVK_logo.png" alt="TVK Logo" onerror="this.parentElement.textContent='📺'">
+                    </div>
+                    <div class="party-info">
+                        <div class="party-name">TVK</div>
+                        <div class="party-symbol">Tamilaga Vettri Kazhagam</div>
+                        <div class="party-alliance">Solo Contest</div>
+                    </div>
+                </div>
+
+                <div class="cm-candidate">
+                    <div class="cm-label">CM Candidate</div>
+                    <div class="cm-image">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Joseph_Vijay_2022.jpg/330px-Joseph_Vijay_2022.jpg" alt="Joseph Vijay" onerror="this.style.display='none'">
+                    </div>
+                    <div class="cm-name">Joseph C. Vijay</div>
+                    <div class="cm-position">Actor-Politician (TVK Founder)</div>
+                    <div class="cm-vision">Contesting from Perambur & Tiruchirappalli (East) | First electoral debut | Focus: Youth appeal, new politics</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ELECTION STATS -->
+    <div class="section-title">📊 Election Statistics & Polling Booths</div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">Total Constituencies</div>
+            <div class="stat-value">234</div>
+            <div class="stat-detail">Assembly seats to be elected</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Polling Booths</div>
+            <div class="stat-value">42,812</div>
+            <div class="stat-detail">Across all constituencies</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Estimated Voters</div>
+            <div class="stat-value">6.52 Cr</div>
+            <div class="stat-detail">Eligible to vote</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Total Candidates</div>
+            <div class="stat-value">4,023</div>
+            <div class="stat-detail">Contesting across parties</div>
+        </div>
+    </div>
+
+    <div class="info-box">
+        <strong>🏢 Booth Details</strong>
+        Average <strong>180-200 voters per booth</strong> | Facilities: EVMs (Electronic Voting Machines), VVPATs (Voter Verifiable Paper Audit Trail), CCTV surveillance | Staffed with Presiding Officer, Poll Officers, and security personnel
+    </div>
+
+    <!-- GOVERNMENT FORMATION PROCESS -->
+    <div class="section-title">👨‍⚖️ How Tamil Nadu Government is Formed</div>
+
+    <div class="govt-formation">
+        <h3>Post-Election Government Formation Process</h3>
+        <div class="govt-steps">
+            <div class="govt-step">
+                <div class="step-number">1</div>
+                <div class="step-title">Election Results Declared</div>
+                <div class="step-description">Election Commission announces results constituency-wise. Party with most seats identified.</div>
+            </div>
+
+            <div class="govt-step">
+                <div class="step-number">2</div>
+                <div class="step-title">Governor's Invitation</div>
+                <div class="step-description">Governor (constitutional head of state) invites the largest party to form government.</div>
+            </div>
+
+            <div class="govt-step">
+                <div class="step-number">3</div>
+                <div class="step-title">Majority Requirement</div>
+                <div class="step-description">Party must prove support of ≥118 MLAs (majority in 234-member house). Can form coalition if needed.</div>
+            </div>
+
+            <div class="govt-step">
+                <div class="step-number">4</div>
+                <div class="step-title">CM Nomination</div>
+                <div class="step-description">Party nominates Chief Minister candidate. Elected MLAs submit letters of support.</div>
+            </div>
+
+            <div class="govt-step">
+                <div class="step-number">5</div>
+                <div class="step-title">Oath Taking</div>
+                <div class="step-description">CM takes oath at Raj Bhavan (Governor's residence) before public. Becomes legally binding.</div>
+            </div>
+
+            <div class="govt-step">
+                <div class="step-number">6</div>
+                <div class="step-title">Cabinet Formation</div>
+                <div class="step-description">CM selects cabinet ministers (typically 20-30). Portfolio allocation based on party/coalition agreement.</div>
+            </div>
+
+            <div class="govt-step">
+                <div class="step-number">7</div>
+                <div class="step-title">Assembly Session</div>
+                <div class="step-description">State assembly convenes. CM presents government agenda. Legislature passes bills to implement policies.</div>
+            </div>
+
+            <div class="govt-step">
+                <div class="step-number">8</div>
+                <div class="step-title">5-Year Term</div>
+                <div class="step-description">Government runs for 5 years or until loss of majority. Can be dissolved earlier if confidence is lost.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VOTING TURNOUT HISTORIC DATA -->
+    <div class="section-title">🗳️ Historic Voting Turnout by Districts (2021 Election)</div>
+
+    <div class="turnout-container">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('turnout')">District Turnout</button>
+            <button class="tab-btn" onclick="switchTab('trends')">Turnout Trends</button>
+        </div>
+
+        <div id="turnout" class="tab-content active">
+            <div class="turnout-grid">
+                <div class="turnout-bar">
+                    <div class="district-name">Nilgiris</div>
+                    <div class="turnout-percentage">76.5%</div>
+                    <div class="turnout-visual">
+                        <div class="turnout-fill" style="width: 76.5%;">76.5%</div>
+                    </div>
+                </div>
+
+                <div class="turnout-bar">
+                    <div class="district-name">Erode</div>
+                    <div class="turnout-percentage">74.2%</div>
+                    <div class="turnout-visual">
+                        <div class="turnout-fill" style="width: 74.2%;">74.2%</div>
+                    </div>
+                </div>
+
+                <div class="turnout-bar">
+                    <div class="district-name">Tiruppur</div>
+                    <div class="turnout-percentage">73.8%</div>
+                    <div class="turnout-visual">
+                        <div class="turnout-fill" style="width: 73.8%;">73.8%</div>
+                    </div>
+                </div>
+
+                <div class="turnout-bar">
+                    <div class="district-name">Coimbatore</div>
+                    <div class="turnout-percentage">71.5%</div>
+                    <div class="turnout-visual">
+                        <div class="turnout-fill" style="width: 71.5%;">71.5%</div>
+                    </div>
+                </div>
+
+                <div class="turnout-bar">
+                    <div class="district-name">Thanjavur</div>
+                    <div class="turnout-percentage">70.9%</div>
+                    <div class="turnout-visual">
+                        <div class="turnout-fill" style="width: 70.9%;">70.9%</div>
+                    </div>
+                </div>
+
+                <div class="turnout-bar">
+                    <div class="district-name">Tiruvannamalai</div>
+                    <div class="turnout-percentage">70.3%</div>
+                    <div class="turnout-visual">
+                        <div class="turnout-fill" style="width: 70.3%;">70.3%</div>
+                    </div>
+                </div>
+
+                <div class="turnout-bar">
+                    <div class="district-name">Kanyakumari</div>
+                    <div class="turnout-percentage">69.8%</div>
+                    <div class="turnout-visual">
+                        <div class="turnout-fill" style="width: 69.8%;">69.8%</div>
+                    </div>
+                </div>
+
+                <div class="turnout-bar">
+                    <div class="district-name">Madurai</div>
+                    <div class="turnout-percentage">68.4%</div>
+                    <div class="turnout-visual">
+                        <div class="turnout-fill" style="width: 68.4%;">68.4%</div>
+                    </div>
+                </div>
+
+                <div class="turnout-bar">
+                    <div class="district-name">Chennai</div>
+                    <div class="turnout-percentage">61.2%</div>
+                    <div class="turnout-visual">
+                        <div class="turnout-fill" style="width: 61.2%;">61.2%</div>
+                    </div>
+                </div>
+
+                <div class="turnout-bar">
+                    <div class="district-name">Kanchipuram</div>
+                    <div class="turnout-percentage">65.7%</div>
+                    <div class="turnout-visual">
+                        <div class="turnout-fill" style="width: 65.7%;">65.7%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="trends" class="tab-content">
+            <div style="background: #f9f9f9; padding: 1.5rem; border-radius: 8px;">
+                <h4 style="color: #333; margin-bottom: 1rem; font-weight: 600;">Voting Turnout Trends</h4>
+                <table style="width: 100%; border-collapse: collapse;">
+                    <tr style="border-bottom: 2px solid #e0e0e0;">
+                        <td style="padding: 0.75rem; font-weight: 600; color: #333;">Election Year</td>
+                        <td style="padding: 0.75rem; font-weight: 600; color: #333;">Overall Turnout</td>
+                        <td style="padding: 0.75rem; font-weight: 600; color: #333;">Comparison</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #e0e0e0;">
+                        <td style="padding: 0.75rem;">2016</td>
+                        <td style="padding: 0.75rem; color: #667eea; font-weight: 600;">66.8%</td>
+                        <td style="padding: 0.75rem; font-size: 12px; color: #888;">Baseline</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #e0e0e0;">
+                        <td style="padding: 0.75rem;">2021</td>
+                        <td style="padding: 0.75rem; color: #667eea; font-weight: 600;">68.6%</td>
+                        <td style="padding: 0.75rem; font-size: 12px; color: #666;">↑ 1.8% increase</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.75rem;">2026 (Expected)</td>
+                        <td style="padding: 0.75rem; color: #667eea; font-weight: 600;">~70%</td>
+                        <td style="padding: 0.75rem; font-size: 12px; color: #666;">↑ Increasing trend</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ELECTION PROCESS TIMELINE -->
+    <div class="section-title">📅 Election Process & Timeline</div>
+    
+    <div class="timeline" id="timeline"></div>
+    
+    <div class="info-box">
+        <strong>📝 Key Facts</strong> Tamil Nadu has 234 Assembly constituencies and sends 39 representatives to the Lok Sabha. Elections happen every 5 years under the Indian Constitution. This is the 17th Legislative Assembly election in the state.
+    </div>
+    
+    <div class="controls">
+        <button onclick="resetAll()">Reset All</button>
+        <button onclick="expandAll()">Expand All</button>
+    </div>
+    
+    <div class="footer">
+        <p>👆 Click on any election stage to learn more | Results will be announced on May 4, 2026</p>
+    </div>
+</div>
+
+<script>
+const stages = [
+    {
+        icon: "📋",
+        title: "Election Notification",
+        timeline: "6-8 weeks before voting",
+        description: "The Election Commission issues a formal notification to dissolve the current assembly and conduct fresh elections. This officially marks the beginning of the election process.",
+        steps: [
+            "Election Commission announces the election schedule",
+            "Gazette notification is published in official newspapers",
+            "Nomination period begins (typically 7-10 days)",
+            "Election officers appointed for each constituency"
+        ]
+    },
+    {
+        icon: "📝",
+        title: "Nomination Filing",
+        timeline: "7-10 days",
+        description: "Candidates file their nominations at designated centers. Each candidate must submit papers and security deposits to formally contest the election.",
+        steps: [
+            "Candidates submit nomination forms with required documents",
+            "Security deposit: ₹10,000 per candidate (forfeited if <1/6 votes)",
+            "Candidates must be Indian citizen, 25+ years old",
+            "Scrutiny of nominations conducted by returning officers"
+        ]
+    },
+    {
+        icon: "✅",
+        title: "Nomination Scrutiny",
+        timeline: "1-2 days after filing",
+        description: "Returning officers examine all nominations for completeness and validity. Invalid nominations are rejected, and candidates can appeal against rejection.",
+        steps: [
+            "Forms checked for completeness and accuracy",
+            "Invalid nominations rejected with reasons",
+            "Candidates given chance to correct defects",
+            "Final list of valid candidates published"
+        ]
+    },
+    {
+        icon: "📢",
+        title: "Campaigning",
+        timeline: "14-15 days",
+        description: "Political parties and candidates campaign across constituencies to win voter support. Strict rules ensure fair and free elections without malpractice.",
+        steps: [
+            "Election symbols allotted to recognized parties",
+            "Campaigns held in constituencies (strict spending limits apply)",
+            "Public rallies, door-to-door canvassing, media campaigns allowed",
+            "Campaign ends 48 hours before voting day (silence period)",
+            "Model Code of Conduct enforced throughout"
+        ]
+    },
+    {
+        icon: "🗳️",
+        title: "Voting Day",
+        timeline: "April 23, 2026",
+        description: "Elections held across all 234 constituencies at 42,812 polling booths. Voters cast their ballots in EVMs (Electronic Voting Machines). Security personnel ensure free and fair voting.",
+        steps: [
+            "Polling stations open at 7:00 AM, close at 5:00 PM",
+            "Voters receive ballot slips and vote on EVMs",
+            "Security personnel & election officials ensure fair voting",
+            "Postal ballots counted for voters registered outside the state",
+            "VVPAT (Voter Verifiable Paper Audit Trail) machines used for verification"
+        ]
+    },
+    {
+        icon: "📊",
+        title: "Counting & Results",
+        timeline: "May 4, 2026",
+        description: "EVM votes are counted centrally under tight security. Results are declared constituency by constituency. The party with majority forms the government.",
+        steps: [
+            "EVMs transported securely to counting centers",
+            "Live counting conducted with party observer representatives",
+            "Results declared constituency-wise on large screens",
+            "Overall winner declared when majority is achieved",
+            "Results can be challenged in court within specified time"
+        ]
+    },
+    {
+        icon: "👨‍⚖️",
+        title: "Government Formation",
+        timeline: "5-10 days after results",
+        description: "The party with majority (or coalition achieving majority) forms the government. The Chief Minister is sworn in at Raj Bhavan by the Governor.",
+        steps: [
+            "Governor invites largest party to form government (must prove 118+ MLA support)",
+            "Majority MPs or coalition partners give letters of support",
+            "Chief Minister takes oath at Raj Bhavan ceremony",
+            "Cabinet ministers sworn in based on party allocation",
+            "Government ready to exercise power and pass laws"
+        ]
+    }
+];
+
+function renderTimeline() {
+    const timeline = document.getElementById('timeline');
+    timeline.innerHTML = stages.map((stage, idx) => `
+        <div class="timeline-item" onclick="toggleStage(${idx})">
+            <div class="timeline-dot">${stage.icon}</div>
+            <div class="timeline-content">
+                <div class="timeline-title">${stage.title}</div>
+                <div class="timeline-subtitle">⏱️ ${stage.timeline}</div>
+                <div class="timeline-description">
+                    <p>${stage.description}</p>
+                    <div class="steps">
+                        ${stage.steps.map(step => `<div class="step">${step}</div>`).join('')}
+                    </div>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function toggleStage(idx) {
+    const items = document.querySelectorAll('.timeline-item');
+    items[idx].classList.toggle('active');
+}
+
+function resetAll() {
+    document.querySelectorAll('.timeline-item').forEach(item => item.classList.remove('active'));
+}
+
+function expandAll() {
+    document.querySelectorAll('.timeline-item').forEach(item => item.classList.add('active'));
+}
+
+function switchTab(tabName) {
+    // Hide all tabs
+    document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    
+    // Show selected tab
+    document.getElementById(tabName).classList.add('active');
+    event.target.classList.add('active');
+}
+
+renderTimeline();
+</script>
+
+</body>
+</html>
